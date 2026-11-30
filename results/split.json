@@ -1,0 +1,17 @@
+{
+  "train_rows": 80000,
+  "test_rows": 20000,
+  "train_clients": 10000,
+  "test_clients": 2500,
+  "folds": 5,
+  "train_distribution": {
+    "Standard": 42538,
+    "Poor": 23200,
+    "Good": 14262
+  },
+  "test_distribution": {
+    "Standard": 10636,
+    "Poor": 5798,
+    "Good": 3566
+  }
+}
