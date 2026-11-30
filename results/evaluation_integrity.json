@@ -1,0 +1,8 @@
+{
+  "rows": 20000,
+  "clients": 2500,
+  "models": 13,
+  "predictions": 260000,
+  "dataset_sha256": "f45e81d56022576d456556a9414a29308a551d187a580dc6d481f8d655f7e54d",
+  "predictions_sha256": "3434af680ea7f9a62a76a0c5e97b8b5ca37cda9a61edffb860beaf866a4cfdd5"
+}
