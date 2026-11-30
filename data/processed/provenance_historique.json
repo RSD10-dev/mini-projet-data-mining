@@ -1,0 +1,9 @@
+{
+  "source": "Copie historique train_clean.csv",
+  "input_rows": 100000,
+  "input_columns": 28,
+  "input_exact_duplicates": 0,
+  "panel_rows": 100000,
+  "customers": 12500,
+  "sha256": "c8d439f54529c0f6cba290df6965074ccc94f822baedcafdcbcc9b65a1ca83b0"
+}

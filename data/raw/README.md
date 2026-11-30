@@ -1,0 +1,1 @@
+Conserver le CSV Kaggle brut en local. Pour le téléchargement automatique, utiliser `python -m scripts.run_pipeline --from-kaggle --output ../creditscore-reproduction`. Pour un CSV déjà disponible, remplacer `--from-kaggle` par `--raw CHEMIN`.

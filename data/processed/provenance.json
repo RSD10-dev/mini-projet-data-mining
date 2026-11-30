@@ -1,0 +1,11 @@
+{
+  "source": "Kaggle train.csv, projection pseudonymis\u00e9e et nettoyage d\u00e9terministe",
+  "input_uri": "https://www.kaggle.com/datasets/parisrohan/credit-score-classification",
+  "input_sha256": "d2ebcc056a64c48710b1aeb96777155835d372d7ad202529f64666011d214da0",
+  "input_rows": 100000,
+  "input_columns": 28,
+  "input_exact_duplicates": 0,
+  "panel_rows": 100000,
+  "customers": 12500,
+  "sha256": "f45e81d56022576d456556a9414a29308a551d187a580dc6d481f8d655f7e54d"
+}
