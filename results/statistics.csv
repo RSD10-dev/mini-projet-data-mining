@@ -1,0 +1,6 @@
+feature,test,n,df,statistic,p,effect,effect_name,min_expected,p_bh,decision_fdr_05
+Outstanding_Debt,Kruskal-Wallis,10000,2,2481.2376096166204,0.0,0.24799816040978498,eta2_H,,0.0,Rejet H0
+Delay_from_due_date,Kruskal-Wallis,10000,2,2490.09674965347,0.0,0.24888434026742723,eta2_H,,0.0,Rejet H0
+Credit_Utilization_Ratio,Kruskal-Wallis,10000,2,21.623677950396086,2.0159418181987175e-05,0.001962956682044222,eta2_H,,2.519927272748397e-05,Rejet H0
+Payment_of_Min_Amount,Khi-deux,10000,4,2597.17077545452,0.0,0.3603589027243895,V de Cramér,189.945,0.0,Rejet H0
+Occupation,Khi-deux,9349,28,43.61333568148401,0.030333181689553002,0.04829610136295518,V de Cramér,93.52658038292866,0.030333181689553002,Rejet H0
