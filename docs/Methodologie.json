@@ -1,0 +1,60 @@
+[
+ ["Problématique et périmètre", [
+ "Le projet modélise la catégorie déjà observée d’un client à un mois donné. Les classes Good, Poor et Standard sont celles du jeu fourni. Le modèle apprend une catégorisation existante. Il ne prédit ni un événement de défaut ultérieur, ni une décision d’octroi, ni un rendement.",
+ "L’unité opérationnelle est une ligne client–mois et l’unité de généralisation est le client. La question principale est : à quel niveau de performance s’attendre sur des clients absents de l’apprentissage, pour des mois semblables à ceux observés ?",
+ "La littérature de classification tabulaire oppose notamment les frontières paramétriques, les méthodes locales et les ensembles d’arbres. Sur un panel, la différence entre ces familles ne peut s’interpréter qu’après isolement des groupes et contrôle de l’information accessible. Les références du rapport couvrent les arbres, les SVM, le boosting, les tests de rang et l’explicabilité."
+ ]],
+ ["Provenance et limites de la collecte", [
+ "L’archive historique contient le fichier train_clean.csv. Il compte 100 000 lignes, 28 champs et 12 500 clients. Chaque client apparaît pendant huit mois. La V3 a téléchargé le CSV Kaggle et reconstruit la projection. Les clés client–mois et les classes sont alignées avec la copie historique.",
+ "La procédure scripts.prepare accepte la version brute. Les deux versions doivent être évaluées dans des exécutions documentées séparément. Le SHA-256 dans la provenance permet de distinguer les jeux préparés exacts.",
+ "L’information disponible ne permet pas de vérifier la construction des étiquettes ni l’ordre de production des champs. Credit_Mix, par exemple, pourrait déjà résumer un jugement similaire au score. L’ablation de ce champ mesure une dépendance empirique et ne lève pas cette incertitude.",
+ "Le fichier produit exclut les identifiants directs. Le remappage du groupe conserve une possibilité de liaison entre mois, nécessaire à la validation. La pseudonymisation ne garantit pas une anonymisation irréversible."
+ ]],
+ ["Nettoyage sémantique", [
+ "Le contrat exige les 21 champs de modèle, le mois, l’étiquette et le groupe. Les doublons exacts sont comptés avant projection. Un même client–mois avec deux lignes distinctes provoque une erreur explicite.",
+ "Les nombres acceptent certains séparateurs terminaux de la source et les durées sont converties en mois. Les non-valeurs, infinités et violations des bornes métier deviennent manquantes. Une absence n’est pas interprétée comme un zéro. Les soldes et variations de limite restent signés.",
+ "Une médiane pour chaque variable est apprise dans le pli d’ajustement. Les champs catégoriels manquants reçoivent un niveau explicite et les catégories inconnues sont encodées avec un vecteur nul. La winsorisation borne les quantiles 0,005 et 0,995 sur le train après imputation. Le choix atténue les extrêmes sans supprimer des lignes et peut lisser les vrais cas rares."
+ ]],
+ ["Représentation et sélection de variables", [
+ "Les trois ratios financiers sont dette sur revenu annuel, mensualités sur salaire et investissement sur salaire. Un dénominateur nul ou invalide donne une valeur manquante. Ces ratios sont des transformations de variables contemporaines et héritent de leurs erreurs de mesure.",
+ "Le z-score est (x - moyenne_train) / écart_type_train. Les indicatrices sont ajoutées à la matrice de variables quantitatives sans leur appliquer le scaler. La sélection élimine seulement les variables constantes dans le pli. Cela évite d’apprendre une liste de colonnes sur le test.",
+ "Nous écartons Type_of_Loan et les identifiants de la représentation. Month sert à décrire la période. Laisser l’âge ou l’occupation dans les variables peut créer des dépendances sensibles. Leur présence dans ce benchmark n’est pas un choix de politique de crédit."
+ ]],
+ ["Découpage et validation", [
+ "Un premier StratifiedGroupKFold à cinq plis isole le premier pli comme test. Le même client ne peut être présent dans les deux ensembles. La stratification est approximative parce qu’un groupement indivisible peut porter plusieurs classes.",
+ "Le jeu d’apprentissage possède un second découpage groupé à cinq plis. GridSearchCV couvre les petites grilles de vote et de Naive Bayes. RandomizedSearchCV échantillonne les autres espaces. KNN règle ses paramètres sur 3 000 clients et se réajuste sur tous les clients d’apprentissage. Les versions initiales utilisent exactement les mêmes plis pour une comparaison cohérente.",
+ "Le modèle opérationnel de démonstration est fixé par CV interne et les métriques de test décrivent ensuite les modèles comparés. Le test historique sans étiquettes de Kaggle n’intervient pas. Le fichier brut de Kaggle permet de tracer les opérations de préparation. Les règles de construction de la cible chez le fournisseur restent inconnues."
+ ]],
+ ["Métriques et incertitude", [
+ "Le F1 de chaque classe est la moyenne harmonique de la précision et du rappel. Le F1 macro donne le même poids aux trois classes. L’accuracy et le F1 pondéré accordent davantage de poids aux classes fréquentes. La balanced accuracy égale le rappel macro.",
+ "L’AUC OvR mesure le classement de chaque classe face aux deux autres. L’average precision intègre une précision pondérée par les incréments de rappel. La log-loss pénalise la masse attribuée aux mauvaises classes. Le MCC et le kappa décrivent l’accord global selon des ajustements différents.",
+ "L’intervalle percentile 95 % du F1 macro rééchantillonne les clients de test entiers. Il est conditionnel au modèle fixé et à ce panel. Il ne propage pas l’incertitude de réentraînement et ne constitue pas un test comparatif apparié entre modèles."
+ ]],
+ ["Plan d’inférence statistique", [
+ "Pour les tests formels, une seule ligne de janvier par client d’apprentissage est retenue. Cette coupe transversale élimine la répétition intra-client de l’échantillon testé. Une dépendance entre clients ou un mécanisme de sélection inconnu ne sont pas exclus.",
+ "Kruskal–Wallis teste H0 : distributions identiques entre classes. H1 : au moins une distribution diffère. La statistique H agrège les rangs moyens et est corrigée des ex aequo. Une interprétation en termes de médianes suppose des formes de distributions comparables. L’effet eta²_H vaut max(0, (H - k + 1)/(n - k)).",
+ "Le khi-deux teste H0 : indépendance entre les catégories et la classe. H1 : association. La statistique somme (O - E)²/E. Les modalités rares sont regroupées selon une règle préfixée, et les cellules attendues sous 5 invalident l’approximation utilisée. V = racine de [chi²/(n fois min(r-1,c-1))].",
+ "Chaque analyse utilise les cas complets pour son attribut. Les p-values des cinq tests sont ajustées par Benjamini–Hochberg : tri croissant, produit par m/rang, puis minimum cumulatif à droite. Le contrôle usuel dépend de la structure de dépendance entre tests. L’interprétation privilégie les tailles d’effet."
+ ]],
+ ["Architecture et exécution locale", [
+ "L’import, le prétraitement, le catalogue d’estimateurs, les métriques et l’application sont indépendants. Les fichiers CSV sont inspectables et le pipeline complet est sérialisé avec ses transformateurs. Les statistiques et graphiques sont recomputables par scripts.",
+ "L’application Streamlit organise les vues en exploration, expériences et outils. Les mêmes champs sont transmis à la prédiction unitaire et par lot. Les téléchargements de résultats respectent l’ordre d’entrée. Les modèles sont chargés uniquement depuis le répertoire local.",
+ "Les tests couvrent le contrat, les données manquantes, l’indépendance des groupes, la métrique, la persistance et une interaction Streamlit. Une CI reproduit la suite sur Linux. Le guide fournit les commandes Windows et Linux."
+ ]],
+ ["Apprentissage, optimisation et limites", [
+ "La courbe d’apprentissage utilise un pli interne fixe et des sous-ensembles emboîtés par client. Elle décrit la sensibilité aux effectifs, conditionnelle au découpage. Les courbes de validation utilisent les résultats de recherche du benchmark. Les deux graphiques ont des rôles distincts.",
+ "La dispersion de CV permet de juger la stabilité des résultats entre plis. Une hausse faible comparée à la dispersion ne soutient pas une conclusion robuste sur l’ordre des modèles. Une différence train–test positive peut signaler une capacité excessive ou des différences de difficulté entre groupes.",
+ "Le stacking n’est pas retenu. Un empilement valide exigerait des prédictions hors pli groupées pour la méta-couche et une optimisation séparée. Le voting teste une combinaison plus simple sous le protocole commun."
+ ]],
+ ["Robustesse et temporalité", [
+ "Le masquage touche trois champs financiers avec des taux croissants et sans réentraînement. Le bruit lognormal multiplie la dette. Les deux scénarios sondent la sensibilité à une corruption artificielle précise. Ils ne couvrent pas tous les mécanismes de dérive.",
+ "Les ablations réajustent le modèle avec hyperparamètres fixes. Le delta est descriptif. Avec Credit_Mix, on remplace le champ par une valeur manquante constante dans les deux partitions. Avec les ratios, on supprime leur calcul.",
+ "L’expérience temporelle fixe le boosting histogramme initial et ajuste sur janvier–juin. Juillet–août est évalué séparément sur les clients déjà vus et les clients de test disjoints. Ce plan compare deux conditions de généralisation tout en gardant une cible contemporaine."
+ ]],
+ ["Explicabilité et équité", [
+ "L’importance par permutation mesure la chute de F1 macro après permutation marginale d’un attribut et répète l’opération. Elle peut sous-estimer deux variables substituables, ou créer des profils irréalistes pour des entrées corrélées. L’importance interne de forêt mesure la diminution d’impureté.",
+ "Le PDP de la dette moyenne les scores prédits pour une grille de valeurs en conservant les autres champs. L’intervention mathématique peut produire des combinaisons éloignées du support. Le PDP décrit le modèle, sans interprétation causale.",
+ "TreeSHAP explique ici la probabilité Poor de la forêt. La valeur de référence plus la somme des contributions doit reconstruire la prédiction locale. Le barplot indique l’amplitude moyenne, le beeswarm distribue les signes et le waterfall décrit un seul profil.",
+ "L’audit par âge compare effectifs, F1, rappel de Poor et prévalence. Les écarts descriptifs peuvent refléter l’échantillonnage, le support ou la qualité de mesure. Ces valeurs ne permettent pas de conclure à l’équité ou à la discrimination."
+ ]]
+]

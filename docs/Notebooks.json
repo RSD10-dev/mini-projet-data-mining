@@ -1,0 +1,47 @@
+{
+ "01_eda_and_cleaning": [
+  "Le panel répète les clients. Les fréquences par classe portent sur des lignes client–mois et les trajectoires complètes ont huit occasions de contribuer au tableau. La copie train_clean.csv précède cet audit.",
+  "On compare le taux de valeurs absentes visible dans le CSV au taux obtenu après validation de domaine. Les queues de distribution méritent d’être examinées avant de choisir une transformation. Le ratio manquant est exprimé par variable, sans supposer les données manquantes au hasard.",
+  "Comparer les pénuries de valeurs pour Credit_Mix et Monthly_Inhand_Salary. Une proportion élevée peut rendre le modèle sensible à la manière dont un système d’information remplit ces champs."
+ ],
+ "02_preprocessing_encoding": [
+  "Le pipeline doit apprendre toutes les quantités dépendant de l’échantillon exclusivement sur le pli d’ajustement. Les bornes métier et les règles de parsing sont déterministes. Les médianes, quantiles, moments et catégories observées sont appris.",
+  "Un remplacement par la médiane limite l’influence des extrêmes, mais réduit artificiellement la variabilité quand le manque est fréquent. Une catégorie absente a un niveau distinct. Une modalité non rencontrée à l’ajustement reçoit des zéros dans le bloc correspondant.",
+  "La taille de la matrice après encodage dépend des modalités. Aucun paramètre du modèle ne peut utiliser Customer_ID ou Month. L’assertion vérifie l’intersection des groupes avant de transformer le test."
+ ],
+ "03_model_training_evaluation": [
+  "Le premier découpage sépare les individus. Un deuxième découpage crée cinq plis internes, les mêmes pour toute la grille d’un estimateur. Les versions initiales et optimisées sont évaluées sur les mêmes plis, sans utiliser le test pour régler les paramètres.",
+  "Le Zero-R prédit uniquement Standard. Il peut avoir une accuracy au-dessus de 50 % tout en ayant un F1 macro faible, puisque deux rappels de classe sont nuls. Le F1 macro rend ces échecs visibles.",
+  "Les étapes longues sont rejouables depuis scripts/train.py. Le notebook lit les sorties du véritable benchmark, ce qui permet de le réexécuter sans réentraîner chaque modèle."
+ ],
+ "04_statistical_inference": [
+  "Fixer janvier avant de lire les résultats empêche de choisir le mois le plus favorable. Une ligne par client supprime la réplication intra-client dans les tests. Les valeurs manquantes sont traitées par exclusion spécifique à l’attribut.",
+  "Kruskal–Wallis compare les distributions entre classes et utilise les rangs lorsque l’échelle est asymétrique. Le khi-deux évalue l’indépendance des modalités et exige ici des fréquences attendues d’au moins cinq. La correction BH s’applique à toute la famille de tests valides.",
+  "L’effet eta²_H est calculé sur les rangs, tandis que le V de Cramér provient des effectifs croisés. Une p-value petite et un effet faible peuvent coexister lorsque l’échantillon est grand."
+ ],
+ "05_financial_features": [
+  "Les unités du numérateur et du dénominateur doivent être cohérentes. On distingue un stock rapporté à un revenu annuel d’un flux rapporté au salaire mensuel. Une imputation en amont créerait un ratio artificiel lorsque l’un des deux champs est absent.",
+  "On conserve aussi chaque variable brute pour donner aux arbres la possibilité de modéliser des seuils absolus. Les ratios restent des variables corrélées et peuvent être redondants avec les champs d’entrée.",
+  "L’ablation conserve les hyperparamètres et le découpage pour isoler le changement de représentation dans cette expérience. Elle ne démonte pas toutes les interactions possibles entre sélection et recherche."
+ ],
+ "06_model_tuning": [
+  "GridSearchCV compare des configurations fixées avant la lecture du test. Le meilleur F1 macro en CV détermine le réajustement intégral du pipeline. La configuration de base est évaluée séparément.",
+  "Le noyau linéaire est exact dans sa classe de modèles. Les noyaux RBF et polynomial utilisent 96 ancrages Nyström pour éviter une matrice pleine de taille quadratique. Pour les ensembles, la profondeur et le nombre de feuilles contrôlent la complexité.",
+  "L’écart-type reporté compare les plis d’un même plan. Les plis partagent une partie des clients d’apprentissage, donc cet écart-type ne doit pas être transformé automatiquement en test d’hypothèse."
+ ],
+ "07_error_and_calibration": [
+  "Une confusion brute compte les erreurs. La confusion normalisée divise chaque ligne par le nombre de vérités correspondantes, de sorte que sa diagonale représente les rappels de classe.",
+  "La ROC mesure la discrimination par seuil, alors que la courbe précision–rappel est sensible à la prévalence. La calibration compare les fréquences observées aux scores moyens dans des bins de largeur 0,1.",
+  "L’intervalle de F1 rééchantillonne les groupes complets du test. Il ne représente pas les incertitudes relatives au jeu d’entraînement ou au choix de la grille."
+ ],
+ "08_robustness_and_fairness": [
+  "Les corruptions simulées s’appliquent au même jeu de test, sans réentraînement. Les ablations réajustent le modèle avec hyperparamètres fixes. La différence de F1 est descriptive.",
+  "Le diagnostic temporel utilise un boosting initial appris exclusivement de janvier à juin. Les deux populations évaluées en juillet–août diffèrent selon la présence passée du client. Une différence entre les deux mesures peut refléter la répétition des profils.",
+  "Le rappel de Poor est rapporté conjointement à sa prévalence et aux effectifs. L’âge est le seul attribut utilisé pour cet audit simple. Le jeu ne permet pas un diagnostic complet d’équité."
+ ],
+ "09_explainability_and_prediction": [
+  "Le modèle consomme les lignes dans le schéma d’entrée du pipeline. Les colonnes externes ne participent pas à la prédiction. Le modèle chargé est sélectionné selon le score de validation interne.",
+  "Les permutations testent la dépendance à un attribut sur un échantillon évalué. Pour TreeSHAP, la propriété additive est contrôlée sur la sortie Poor de Random Forest. Les figures expliquent cette sortie de référence.",
+  "Les résultats d’explicabilité peuvent se partager entre prédicteurs corrélés ou varier selon la convention d’arrière-plan. Ils n’identifient pas ce qui arriverait à la note après une intervention réelle sur le client."
+ ]
+}
