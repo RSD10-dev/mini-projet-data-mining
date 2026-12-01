@@ -1,0 +1,3 @@
+method,log_loss,brier_multiclass
+Softmax des marges,0.8179909928425438,0.47944347947321214
+Logistique hors pli client,0.7502852530678467,0.4531768890381479

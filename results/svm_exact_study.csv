@@ -1,0 +1,7 @@
+family,kernel,cv,cv_std,test_f1,n_train,train_customers,n_test,median_fit_seconds,params
+SVC exact,linear,0.5967504806710815,0.027620805347445456,0.6035348436524274,5600,700,20000,0.5880845785140991,"{'svc__C': 0.35, 'svc__kernel': 'linear'}"
+SVC exact,rbf,0.5995378807972181,0.008335185315918361,0.6003356581838818,5600,700,20000,0.5877740621566773,"{'svc__C': 0.35, 'svc__gamma': 0.06, 'svc__kernel': 'rbf'}"
+SVC exact,poly,0.5931809248681257,0.026124748028166892,0.5871899155246058,5600,700,20000,0.5355170249938965,"{'svc__C': 0.35, 'svc__degree': 2, 'svc__gamma': 0.06, 'svc__kernel': 'poly'}"
+Nyström,linear,0.5844348164352626,0.016665913465762176,0.5803817673829204,5600,700,20000,0.15177769660949708,"{'kernelmargin__C': 0.08, 'kernelmargin__kernel': 'linear'}"
+Nyström,rbf,0.5911108709320294,0.017433915376221118,0.5874670830982787,5600,700,20000,0.2301750421524048,"{'kernelmargin__C': 0.35, 'kernelmargin__gamma': 0.015, 'kernelmargin__kernel': 'rbf'}"
+Nyström,poly,0.5976161771147698,0.010880067544623204,0.5844287898178747,5600,700,20000,0.31654517650604247,"{'kernelmargin__C': 0.35, 'kernelmargin__degree': 2, 'kernelmargin__gamma': 0.06, 'kernelmargin__kernel': 'poly'}"
