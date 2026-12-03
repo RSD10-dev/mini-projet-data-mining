@@ -1,0 +1,16 @@
+class,curve,x,y
+Good,ROC,0.0,0.0
+Good,ROC,1.0,1.0
+Good,PR,1.0,0.1783
+Good,PR,0.0,1.0
+Good,Calibration,0.0,0.1783
+Poor,ROC,0.0,0.0
+Poor,ROC,1.0,1.0
+Poor,PR,1.0,0.2899
+Poor,PR,0.0,1.0
+Poor,Calibration,0.0,0.2899
+Standard,ROC,0.0,0.0
+Standard,ROC,1.0,1.0
+Standard,PR,1.0,0.5318
+Standard,PR,0.0,1.0
+Standard,Calibration,1.0,0.5318
