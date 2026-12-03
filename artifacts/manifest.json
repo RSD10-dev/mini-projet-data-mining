@@ -1,0 +1,72 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux",
+  "libraries": {
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "joblib": "1.6.0",
+    "pandas": "2.2.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.2.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "shap": "0.54.1"
+  },
+  "panel_sha256": "f45e81d56022576d456556a9414a29308a551d187a580dc6d481f8d655f7e54d",
+  "models": {
+    "Zero-R": {
+      "bytes": 3571,
+      "sha256": "de3b17de0310c2308d831dc0f526d9e093d77d5ce4f98a17e37ab69947c1776f"
+    },
+    "KNN": {
+      "bytes": 5880785,
+      "sha256": "9188c3f28562fb3e17931a5e76af58f47790390aa18df812e0dd2583f12a0039"
+    },
+    "Decision Tree": {
+      "bytes": 8457,
+      "sha256": "faf012eec3f448f4f48daefc86c66ab606a9c1f987b809ef915368a98269ce5d"
+    },
+    "Random Forest": {
+      "bytes": 25600176,
+      "sha256": "ff4c3d4031841e026ceb4201b651b61a79b7a2280ebe2f30558b2cb426789ba5"
+    },
+    "Naive Bayes": {
+      "bytes": 6065,
+      "sha256": "db769deab35cfea2f933d625774a3c89f88ce79274d7d489ea66cf2741c21b03"
+    },
+    "SVM": {
+      "bytes": 82773,
+      "sha256": "8a88e25183e5c2f6999dca9e9a6e96758035462fac5282f91a937ea78a672d9a"
+    },
+    "Logistic Regression": {
+      "bytes": 4976,
+      "sha256": "7fbe405570a71811ffbcd31beb29a2ca01afdfc5515301c5e9199a15f7254f0c"
+    },
+    "Extra Trees": {
+      "bytes": 29112740,
+      "sha256": "1f395b258fb7691dfe824ab809ae1811ffd2bb0d25f6e83e3cdc1971cea88d08"
+    },
+    "Gradient Boosting": {
+      "bytes": 253633,
+      "sha256": "a5aea39ae22dcf28c2a268cbce61211dc401d6a41a940e7152542629d33f7b26"
+    },
+    "Voting": {
+      "bytes": 10101235,
+      "sha256": "ee98c95b50b0121a177eb035cef90950e7c671c41058a197d17062da41a0f1c9"
+    },
+    "XGBoost": {
+      "bytes": 892558,
+      "sha256": "d9890c620d1a58c1bb15d790ac85eb29733c5d04d853d5d824a7c324334ddc15"
+    },
+    "LightGBM": {
+      "bytes": 416136,
+      "sha256": "4ad3b83a271ba81fe06c96199ba86c80a59b43ccac2ee722b9ffa1403c4b9318"
+    },
+    "CatBoost": {
+      "bytes": 173323,
+      "sha256": "a8d224bda963de529a3b7d4deaeeb478ab16e788ef1ddeb415f8e0ea7acb397c"
+    }
+  }
+}
