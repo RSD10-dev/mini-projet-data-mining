@@ -5,7 +5,7 @@ Barème du cahier des charges, sections 7 et 9. Les preuves concernent la livrai
 | Réf. et points | Exigence officielle et réalisation | Preuve et vérification | Résultat et réserve |
 |---|---|---|---|
 | 1.1 · 2 | Données volumineuses, nettoyage, encodage et normalisation | Provenance, src/preprocessing.py, notebooks 01–02 et contrôle brut→panel | 100 000 × 28 avant projection et 100 000 × 24 après. Imputation, bornage, one-hot et standardisation ajustés dans les plis. |
-| 1.2 · 3 | EDA et au moins deux analyses statistiques justifiées | Carnets 01 et 04, figures, results/statistics.csv | Cinq tests exploratoires, degrés de liberté, BH, effets. Une ligne par client en janvier, indépendance entre personnes supposée. |
+| 1.2 · 3 | EDA et au moins deux analyses statistiques justifiées | Carnets 01 et 04, figures, results/statistics.csv | Quatre familles de tests (23 analyses), degrés de liberté, BH, tailles d’effet. Une ligne par client en janvier, indépendance entre personnes supposée. |
 | 1.3 · 1 | Algorithmes classiques du cours et comparaison | src/models.py, modèles sérialisés, replay exhaustif | Treize modèles rechargés, Zero-R et toutes les familles obligatoires. |
 | 1.4 · 2 | GridSearchCV ou RandomizedSearchCV, minimum cinq plis | src/search_v3.py, results/search_*.csv, scripts/verify_v3.py | Cent configurations principales et 28 configurations dans l’étude additionnelle des noyaux. KNN réglé sur 3 000 clients, réajusté sur tout le train. |
 | 1.5 · 2 | Matrices, ROC et métriques comparatives | results/benchmark.csv, per_class.csv, courbes et test_predictions.csv.gz | 260 000 prédictions rejouées, F1, log-loss et Brier vérifiés, bootstrap par client. Test interne réutilisé. |
