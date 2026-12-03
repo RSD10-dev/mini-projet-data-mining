@@ -82,9 +82,14 @@ def test_metrics():
 def test_stats(data):
     train, _ = group_split(data)
     results = statistical_tests(train)
-    assert set(results.test) == {"Kruskal-Wallis", "Khi-deux"}
+    assert {"Kruskal-Wallis", "Khi-deux", "Shapiro-Wilk", "Mann-Whitney U"}.issubset(set(results.test))
+    assert results.h0.notna().all() and results.h1.notna().all()
+    assert results.p_bh.dropna().between(0, 1).all()
     assert results.n.max() <= train[GROUP].nunique()
-    assert results.effect.between(0, 1).all()
+    defined = results.loc[results.effect.notna()]
+    rank = defined.effect_name.eq("Rank-biserial")
+    assert defined.loc[~rank, "effect"].between(0, 1).all()
+    assert defined.loc[rank, "effect"].between(-1, 1).all()
 
 
 def test_svm():

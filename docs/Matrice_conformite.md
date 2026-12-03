@@ -1,20 +1,29 @@
-# Matrice de conformité au barème
+# Matrice de conformité au retour du chargé de cours
 
-| Réf. | Points | Preuve dans cette livraison | Condition ou limite |
-|---|---:|---|---|
-| 1.1 | 2,0 | data/processed/provenance.json, scripts/prepare.py, src/preprocessing.py | 100 000 observations et 28 colonnes dans le train Kaggle téléchargé et retraité. Empreinte dans provenance.json. |
-| 1.2 | 3,0 | src/analysis.py, results/statistics.csv, pages EDA et Statistical Analysis, rapport | Inférence exploratoire sur janvier, cas complets par variable. |
-| 1.3 | 1,0 | src/models.py, results/benchmark.csv | Les trois noyaux font aussi l’objet d’une expérience SVC exacte sur 700 clients, à budget identique avec la comparaison Nyström. |
-| 1.4 | 2,0 | scripts/train_v3.py, results/search_*.csv | Cinq plis groupés stratifiés. Deux méthodes de recherche. KNN utilise un sous-ensemble client pour le réglage puis se réajuste sur tout le train. Zero-R exempté. |
-| 1.5 | 2,0 | results/benchmark.csv, confusion_*.csv, curves_*.csv | AUC macro OvR et average precision macro. |
-| 2.1 | 1,5 | src/app.py, README.md, tests/test_app.py | Lancement local, déploiement optionnel. |
-| 2.2 | 1,0 | Page Exploratory Data Analysis | Statistiques, manquants, histogrammes/KDE, fréquences, corrélations, filtres par mois et classe. |
-| 2.3 | 1,5 | Formulaire unitaire, import et export CSV | Calibration du SVM sur marges hors pli. Validation navigateur du formulaire et de l’import/export. |
-| 3.1 | 1,0 | Structure du ZIP, dépendances, CI | Consulter les règles de publication des données et artefacts avant l’intégration GitHub. |
-| 3.2 | 2,0 | README et procédure Git | Contribution individuelle réelle à réaliser et à vérifier sur GitHub. |
-| 4.1 | 1,5 | docs/Rapport_MiniProject.pdf et sources | Résultats V3 calculés depuis le panel Kaggle reconstruit. Rapport historique conservé. |
-| 4.2 | 1,5 | README.md, docs/Guide.md et docs/Dictionnaire.md | Matrice des rôles proposée. |
+Cette matrice distingue les éléments **présents dans les sources du dépôt** des éléments **à valider par exécution**. Une présence de code ou de capture ne constitue pas à elle seule une preuve d'exécution sur l'environnement du professeur.
 
-La variante évaluée est la classification supervisée. Les algorithmes de clustering du deuxième parcours sont donc hors barème pour ce choix. La publication du dépôt, les contributions réelles, l’inscription et l’envoi final relèvent du groupe. Le déploiement cloud est facultatif. Les preuves d’exécution locale sont dans artifacts/Validation.md.
+| Exigence | Preuve dans le dépôt | État sur la base du ZIP | Contrôle restant |
+|---|---|---|---|
+| Pipeline hermétique `Pipeline` + `ColumnTransformer` | `src/preprocessing.py`, `tests/test_pipeline.py` | Implémenté dans le code | Rejouer les tests avec le panel réel et les dépendances installées |
+| Pas de fuite train/test | `scripts/train.py`, `results/split.json`, test `test_disjoint_groups` | Protocole groupé documenté | Reproduire split et validation croisée sur données autorisées |
+| Qualité des données | `src/ui/analytics.py`, `results/quality.csv`, `results/kaggle_quality.csv` | Vue et résultats présents | Vérifier l'affichage interactif et les doublons/types en exécution |
+| EDA avec au moins 10 figures | `src/ui/analytics.py` (histogrammes, KDE, boxplot, violin, scatter, catégories, donut, corrélations, manquants, etc.) | Plusieurs graphiques distincts présents dans le code | Démontrer au moins dix graphiques dans l'application et les commenter |
+| Tests statistiques distincts | `src/analysis.py`, `results/statistics.csv` | Kruskal–Wallis, Khi-deux, Shapiro–Wilk et Mann–Whitney présents | Le code contient les quatre familles, mais le CSV de résultats fourni ne matérialise actuellement que Kruskal–Wallis et Khi-deux : régénérer le CSV pour inclure Shapiro–Wilk et Mann–Whitney, puis vérifier hypothèses, tailles d’effet et correction BH |
+| Baseline et benchmark | `src/models.py`, `results/benchmark.csv` | 13 candidats incluant Zero-R | Vérifier cohérence avec les artefacts et la partition du rapport |
+| Import CSV par lot | `src/batch.py`, `src/ui/prediction.py` | Validation de schéma et limite de 20 000 lignes présentes | Tester fichiers valides, invalides, limites et colonnes manquantes |
+| Export prédictions | `src/ui/prediction.py`, `src/models.py` | Code d'export présent | Tester téléchargement CSV dans Streamlit |
+| Explicabilité | `src/ui/experiments.py`, `results/permutation.csv`, `results/pdp.csv`, `assets/shap_*.png` | Preuves et vues présentes | Vérifier les dépendances optionnelles et documenter les limites |
+| Rapport PDF 15–30 pages | `docs/Rapport_Projet.pdf` | Rapport condensé généré : 23 pages | Relecture humaine, contrôle des figures et cohérence finale après changements |
+| README et reproduction | `README.md`, `requirements*.txt`, `scripts/run_pipeline.py` | Documentation et scripts présents | Test d'installation propre Windows/Linux |
+| Collaboration Git authentique | Historique GitHub, commits de chaque membre | À établir par l'équipe | Chaque membre doit committer sous son compte ; aucune attribution artificielle |
+| Dépôt public évalué sur `main` | Dépôt GitHub configuré | À confirmer sur GitHub | Vérifier visibilité publique, dernier commit, CI verte et fichiers publiés |
 
-L’édition V5 conserve les preuves scientifiques V4. La navigation directe et les contrôles du formulaire, du CSV, du PDF et de l’EDA sont documentés dans le [journal de validation](../artifacts/Validation.md) et le [guide V5](Guide_V5.md).
+## Résultats numériques cités dans le rapport
+
+Les tableaux du rapport sont dérivés des fichiers `results/benchmark.csv`, `results/statistics.csv`, `results/quality.csv`, `results/split.json` et `data/processed/provenance.json` fournis dans l'archive. Ils doivent être régénérés si les données ou le protocole changent.
+
+## Réserves de livraison
+
+- Le ZIP analysé ne contient pas `data/processed/panel.csv.gz` ni les modèles `models/*.joblib`. L'exécution de l'application de bout en bout dépend donc de la préparation locale des données et, pour la prédiction, des artefacts entraînés.
+- Le nombre de pages du nouveau rapport est conforme à la plage demandée, mais son contenu doit être relu par l'équipe et validé par l'enseignant.
+- L'état « implémenté dans le code » ne signifie pas que le critère a été validé sur l'ordinateur du professeur.
