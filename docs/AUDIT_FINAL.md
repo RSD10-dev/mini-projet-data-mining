@@ -14,7 +14,7 @@ Barème du cahier des charges, sections 7 et 9. Les preuves concernent la livrai
 | 2.3 · 1,5 | Prédiction interactive et confiance | Formulaire, src/batch.py, test navigateur | Probabilités, lot valide, erreurs de schéma et export. Usage académique. |
 | 3.1 · 1 | Arborescence du dépôt et dépendances | README, .github, requirements, scripts, contrôle ZIP | Structure locale vérifiée, intégration du dépôt restant à confirmer. |
 | 3.2 · 2 | Contributions Git individuelles authentiques | Publication_GitHub.md | À démontrer par l’équipe avec ses commits et PR réelles. |
-| 4.1 · 1,5 | Rapport scientifique PDF à l’emplacement requis | docs/Rapport_MiniProject.pdf, scripts/report.py | PDF régénéré, figures et numérotation contrôlées. |
+| 4.1 · 1,5 | Rapport scientifique PDF à l’emplacement requis | docs/Rapport_Projet.pdf, scripts/report.py | Rapport condensé de 23 pages généré à partir des résultats CSV ; relecture finale et actualisation après recalcul à effectuer. |
 | 4.2 · 1,5 | README avec installation, rôles, résultats | README.md et ses liens, captures réelles | Installation propre Linux et lancement vérifiés. Rôles proposés. |
 
 **Total du barème : 20 points.** Sur les 18 points hors contributions individuelles, une estimation prudente est **16 à 17/18**, sous réserve de l’appréciation de l’enseignant, de la publication conforme et de la démonstration Windows. Les deux points de contributions individuelles sont réservés à la vérification Git. Cette estimation n’est pas une note officielle.

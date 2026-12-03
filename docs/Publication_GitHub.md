@@ -1,12 +1,12 @@
 # Intégrer la livraison au dépôt du groupe
 
-Dépôt cible du groupe : [RSD10-dev/mini-projet-data-mining](https://github.com/RSD10-dev/mini-projet-data-mining). Faire une branche d’intégration à partir de sa branche principale actuelle. Importer les fichiers extraits plutôt que déposer le ZIP dans l’historique Git.
+Dépôt cible du groupe : [RSD10-dev/mini-projet-data-mining](https://github.com/RSD10-dev/mini-projet-data-mining). Travailler sur la branche `main` existante, seule branche évaluée par le professeur. Ne pas créer de branche de livraison parallèle. Importer les fichiers extraits plutôt que déposer le ZIP dans l’historique Git.
 
-1. Cloner le dépôt, vérifier la branche de base, puis créer `release/v5-professional`.
-2. Copier les répertoires et fichiers du projet, conserver l’historique Git existant et vérifier `git status --ignored`. Les fichiers déjà suivis ne sont pas neutralisés par .gitignore.
-3. Vérifier que les CSV bruts, archives de source, credentials et modèles non autorisés ne figurent pas parmi les changements. Si l’ancien dépôt contient du brut, prévenir le groupe et vérifier son historique avant tout partage.
-4. Ouvrir les Pull Requests réelles et demander une relecture croisée. Vérifier Windows et Linux dans Actions. Seuls les codes étudiants figurent dans les documents.
-5. Pour l’évaluation et l’exécution immédiate, fournir le ZIP complet par le canal autorisé du cours. Si le groupe peut partager les dérivés publiquement après examen, les distribuer comme fichiers de release plutôt que committer les gros fichiers binaires. Vérifier `artifacts/sha256.json` après extraction avec `python -m scripts.verify_final`.
+1. Ouvrir le dépôt existant, vérifier la branche `main` et préserver son historique Git.
+2. Intégrer les fichiers utiles du ZIP, sans copier les données locales, les modèles joblib ou les secrets. Les fichiers déjà suivis ne sont pas neutralisés par .gitignore.
+3. Faire travailler les membres dans l’ordre du document `docs/REPARTITION_EQUIPE.md` : RSD10, RSD12, SIAD23, SIAD21. Chaque membre utilise son propre compte et ne commite que ses modifications réelles.
+4. Vérifier les diffs et les tests après chaque intégration. Ne pas réécrire les auteurs de commits et ne pas créer de contributions artificielles.
+5. À la fin, vérifier Windows et Linux dans GitHub Actions, la visibilité publique du dépôt et la branche `main`. Ne pousser la version finale qu’après validation des tests et de la revue des fichiers publiés.
 
 ## Données et confidentialité
 

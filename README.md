@@ -101,7 +101,7 @@ Pour le SVM, la log-loss passe de 0.818 à 0.750. Le Brier multiclasses passe de
 
 <!-- END V3_DISCUSSION -->
 
-Pour une comparaison complète, consulter [le benchmark CSV](results/benchmark.csv), les cinq plis par candidat dans `results/search_*.csv` et [l’étude des noyaux](results/svm_exact_study.csv). Le [rapport final](docs/Rapport_MiniProject.pdf) détaille les matrices de confusion, la discrimination, l’incertitude et les diagnostics. Le [rapport V2](docs/history/Rapport_MiniProject_V2.pdf) est conservé comme référence historique.
+Pour une comparaison complète, consulter [le benchmark CSV](results/benchmark.csv), les cinq plis par candidat dans `results/search_*.csv` et [l’étude des noyaux](results/svm_exact_study.csv). Le [rapport final](docs/Rapport_Projet.pdf) détaille les matrices de confusion, la discrimination, l’incertitude et les diagnostics. Le [rapport V2](docs/history/Rapport_MiniProject_V2.pdf) est conservé comme référence historique.
 
 ### Comment lire les résultats
 
@@ -137,7 +137,7 @@ Les quinze pages ont des liens directs dans le menu, et leurs vues réalisées s
 
 ## Installation et reproduction
 
-Python 3.12 recommandé. Ouvrir le dossier `CreditScore_V5` après extraction du ZIP. Les modèles livrés permettent le démarrage sans réentraînement.
+Python 3.12 recommandé. Ouvrir le dossier `mini-projet-data-mining` après extraction. Cette archive de dépôt ne contient pas le panel local ni les modèles joblib : préparer les données et entraîner/recharger des artefacts de confiance avant les parcours de prédiction.
 
 **Windows, PowerShell**
 
@@ -240,14 +240,14 @@ Les carnets s’ouvrent individuellement à la racine ou dans `notebooks/`. Cert
 
 ## Organisation de l’équipe
 
-| Code | Répartition proposée | Relecture proposée |
-|---|---|---|
-| RSD10 | Import, provenance, contrôle qualité | SIAD21 |
-| RSD12 | Modèles, réglage et reproductibilité | SIAD23 |
-| SIAD21 | Tests statistiques, interprétation et rapport | RSD10 |
-| SIAD23 | Interface, validation et documentation | RSD12 |
+| Ordre | Code | Responsabilité principale |
+|---:|---|---|
+| 1 | RSD10 | Chef d'équipe, intégration, documentation et livraison |
+| 2 | RSD12 | Application Streamlit, UX, import/export CSV et tests UI |
+| 3 | SIAD23 | Pipeline, modélisation, benchmark, calibration et explicabilité |
+| 4 | SIAD21 | Qualité des données, EDA et inférence statistique |
 
-Le dépôt et ses contributions individuelles sont à réaliser par l’équipe selon le [cahier des charges](docs/Matrice_conformite.md). Le ZIP est une livraison de travail. Avant une publication Git, vérifier les droits de redistribution du dataset et les règles de confidentialité, puis publier le code, le rapport et la procédure de reconstruction selon le périmètre autorisé.
+Les responsabilités détaillées et l’ordre d’intégration figurent dans [REPARTITION_EQUIPE.md](docs/REPARTITION_EQUIPE.md). Le dépôt et ses contributions individuelles sont à réaliser par l’équipe selon le [cahier des charges](docs/Matrice_conformite.md). Le ZIP est une livraison de travail. Avant une publication Git, vérifier les droits de redistribution du dataset et les règles de confidentialité, puis publier le code, le rapport et la procédure de reconstruction selon le périmètre autorisé.
 
 
 ## Références et documentation
@@ -255,3 +255,11 @@ Le dépôt et ses contributions individuelles sont à réaliser par l’équipe 
 - [Références scientifiques](docs/References.md) · [Guide](docs/Guide.md) · [Model card](docs/Model_Card.md)
 - [Audit final et barème](docs/AUDIT_FINAL.md) · [Guide GitHub et licence](docs/Publication_GitHub.md) · [Journal des vérifications](artifacts/Validation.md)
 - [Prédictions de test au format CSV compressé](results/test_predictions.csv.gz) · [Métriques par classe](results/per_class.csv)
+
+
+## Livraison et répartition de l’équipe
+
+- [Rapport scientifique (23 pages)](docs/Rapport_Projet.pdf)
+- [Matrice de conformité au retour du professeur](docs/Matrice_conformite.md)
+- [Plan de travail et répartition des contributions](docs/REPARTITION_EQUIPE.md)
+- [État de livraison et limites connues](docs/ETAT_LIVRAISON.md)

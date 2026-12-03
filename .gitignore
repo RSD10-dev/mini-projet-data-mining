@@ -21,3 +21,9 @@ __pycache__/
 !/data/raw/README.md
 /data/processed/train_clean.csv
 /data/processed/panel*.csv
+# Artefacts locaux sensibles ou volumineux (ne pas publier par défaut)
+/models/
+*.joblib
+/data/processed/panel*.csv.gz
+/data/processed/*predictions*.csv.gz
+/data/processed/*predictions*.parquet
