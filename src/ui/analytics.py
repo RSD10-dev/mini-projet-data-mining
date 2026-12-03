@@ -211,7 +211,7 @@ def statistics(data):
     with a,card():
         st.subheader("Tests transversaux de janvier")
         render_table(rows)
-        st.caption("Une ligne par client. p_bh indique la correction de Benjamini–Hochberg à l’échelle des cinq tests.")
+        st.caption("Une ligne par client. p_bh indique la correction de Benjamini–Hochberg sur les 23 analyses.")
     with b,card():
         st.subheader("Tailles d’effet")
         plot(px.bar(rows,x="effect",y="feature",color="effect_name",orientation="h",

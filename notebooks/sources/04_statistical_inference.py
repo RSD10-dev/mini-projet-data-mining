@@ -75,7 +75,7 @@ plt.yticks(range(len(observed.index)),observed.index); plt.show()
 # %%
 print("V =",np.sqrt(chi/(observed.to_numpy().sum()*(min(observed.shape)-1))))
 # %% [markdown]
-# ## Recalcul des cinq tests
+# ## Recalcul des quatre familles de tests (23 analyses)
 # Le regroupement des modalités rares est préspécifié dans le code et le minimum d'effectif attendu est conservé.
 # %%
 computed=statistical_tests(train)
