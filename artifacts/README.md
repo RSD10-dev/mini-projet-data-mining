@@ -1,1 +1,0 @@
-Les métadonnées du découpage sont conservées dans results/split.json. Les pipelines persistés avec leurs transformations sont dans models/. La reproductibilité se vérifie à partir de configs/experiment.json, data/processed/provenance.json et des tableaux de recherche.
