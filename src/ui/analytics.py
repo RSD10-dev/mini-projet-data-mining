@@ -193,6 +193,16 @@ def eda(data):
         missing=selection[FIELDS].isna().mean().mul(100).sort_values()
         plot(px.bar(missing,x=missing.values,y=missing.index,orientation="h",
                    labels={"x":"Manquants (%)","y":"Variable"}),height=430)
+        st.subheader("Évolution de la composition des classes par mois")
+        monthly_share = (selection.pivot_table(index="Month", columns=TARGET, values=GROUP,
+                                                aggfunc="count", fill_value=0)
+                         .reindex(MONTHS).fillna(0))
+        monthly_share = monthly_share.div(monthly_share.sum(axis=1).replace(0, np.nan), axis=0)
+        plot(px.bar(monthly_share.reset_index().melt(id_vars="Month", var_name=TARGET, value_name="Part"),
+                    x="Month", y="Part", color=TARGET, barmode="stack",
+                    category_orders={"Month": MONTHS, TARGET: LABELS}, color_discrete_map=COLORS,
+                    labels={"Part":"Part des observations","Month":"Mois"}), height=360)
+        st.caption("La composition mensuelle est descriptive ; les observations d’un même client sont répétées au fil des mois.")
 
 
 def statistics(data):
